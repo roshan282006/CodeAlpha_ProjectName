@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="A premium responsive image gallery with live category filters, text search, hover effects, and a fluid lightbox experience.">
+  <title>RY Gallery | Premium Interactive Image Gallery</title>
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <div class="app-container">
+    <!-- Header Section -->
+    <header>
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24"
+            stroke="#ffffff">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+              d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <h1>RY Gallery</h1>
+      </div>
+      <p class="subtitle">Discover breathtaking collections of fine photography. Filter by category, search by keywords,
+        or tap to view in a full-screen cinematic lightbox.</p>
+    </header>
+
+    <!-- Controls Panel: Search and Categories -->
+    <section class="controls-panel" aria-label="Gallery controls">
+      <div class="search-wrapper">
+        <input type="text" id="searchInput" class="search-input"
+          placeholder="Search images by title, details, or photographer..." aria-label="Search images">
+        <span class="search-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </span>
+      </div>
+
+      <!-- Category filter tabs (rendered dynamically) -->
+      <nav class="filter-tabs" id="filterTabs" aria-label="Image category filters">
+        <!-- JS will populate buttons here -->
+      </nav>
+    </section>
+
+    <!-- Gallery Grid Container -->
+    <main class="gallery-section" aria-label="Image gallery grid">
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- JS will populate cards here -->
+      </div>
+    </main>
+
+    <!-- Footer Area -->
+    <footer>
+      <p class="footer-text">RY Gallery &copy; 2026. Made with ❤️ for a stunning portfolio experience.</p>
+    </footer>
+  </div>
+
+  <!-- Full Screen Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image lightbox view">
+    <!-- Lightbox Top Controls -->
+    <div class="lightbox-header">
+      <div class="lightbox-counter" id="lightboxCounter" aria-live="polite">1 / 9</div>
+      <button class="lightbox-close-btn" id="lightboxClose" aria-label="Close lightbox">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Lightbox Main Frame -->
+    <div class="lightbox-main">
+      <button class="lightbox-nav-btn prev" id="lightboxPrev" aria-label="Previous image">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <div class="lightbox-image-container">
+        <!-- Loader Spinner -->
+        <div class="lightbox-loader" id="lightboxLoader" aria-label="Loading image"></div>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="">
+      </div>
+
+      <button class="lightbox-nav-btn next" id="lightboxNext" aria-label="Next image">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Lightbox Bottom Panel (Metadata & Carousel) -->
+    <div class="lightbox-footer">
+      <!-- Info Details overlay -->
+      <div class="lightbox-info">
+        <div class="lightbox-details">
+          <div class="lightbox-meta-row">
+            <span class="lightbox-category" id="lightboxCategory">nature</span>
+            <span class="lightbox-author" id="lightboxAuthor">By Aiden Vance</span>
+          </div>
+          <h2 class="lightbox-title" id="lightboxTitle">Image Title</h2>
+          <p class="lightbox-desc" id="lightboxDesc">Detailed image description goes here.</p>
+        </div>
+
+        <!-- Actions: Download & Share -->
+        <div class="lightbox-actions">
+          <button class="lightbox-action-btn" id="shareBtn" aria-label="Share this image link">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M8.684 10.742l4.636-2.576m0 7.668l-4.636-2.576M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Share
+          </button>
+          <button class="lightbox-action-btn primary-action" id="downloadBtn" aria-label="Download image">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Download
+          </button>
+        </div>
+      </div>
+
+      <!-- Thumbnails Selector strip -->
+      <div class="lightbox-thumbs-container">
+        <div class="lightbox-thumbs" id="lightboxThumbs" aria-label="Gallery thumbnails selector">
+          <!-- JS will populate thumbnails here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Message -->
+  <div class="toast-msg" id="toast" role="status" aria-live="polite">
+    <!-- Message will be written via JS -->
+  </div>
+
+  <!-- Main JavaScript Logic -->
+  <script src="app.js"></script>
+</body>
+
+</html>
